@@ -8,12 +8,6 @@
    どのマクロがどのスロットに入っているかは DYA Studio のマクロ一覧で確認する。
    キーへの割り当ては DYA Studio のキーマップエディタからも行える。 */
 #include <behaviors/runtime_macro.dtsi>
-/* デフォルトレイヤー変更 behavior `&df`。
-   DYA Studio の「OSごとのデフォルトレイヤー」から設定できるほか、
-   キーマップエディタで `&df DF_SEL <layer>` / `&df DF_INC` を
-   任意のキーに割り当てられる。 */
-#include <behaviors/default_layer.dtsi>
-#include <dt-bindings/zmk_behavior_default_layer/default_layer.h>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
@@ -303,10 +297,10 @@
         layer_4 {
             display-name = "MOUSE";
             bindings = <
-&none  &none  &none  &none  &none                  &none  &mkp MB4  &mkp MB3  &mkp MB5  &none
-&none  &none  &none  &none  &none           &none  &none  &mkp MB1  &none     &mkp MB2  &none
-&none  &none  &none  &none  &none  &none    &none  &none  &none     &none     &none     &none
-&none  &none  &none  &none  &none  &none    &none  &none                                &none
+&none   &none   &none   &none   &none                   &none  &mkp MB4  &mkp MB3  &mkp MB5  &none
+&none   &none   &none   &none   &none            &none  &none  &mkp MB1  &none     &mkp MB2  &none
+&none   &none   &none   &none   &none   &none    &none  &none  &none     &none     &none     &none
+&trans  &trans  &trans  &trans  &none   &trans   &none  &none                                &trans
             >;
         };
     };

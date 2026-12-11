@@ -1,21 +1,11 @@
 manifest:
   remotes:
-    - name: zmkfirmware
-      url-base: https://github.com/zmkfirmware
     - name: cormoran    # <-- DYA Studio (custom ZMK fork + modules)
       url-base: https://github.com/cormoran
-    - name: sayu-hub
-      url-base: https://github.com/sayu-hub
-    - name: badjeff    # <-- PMW3610
-      url-base: https://github.com/badjeff
     - name: sekigon-gonnoc    # <-- PAW3222
       url-base: https://github.com/sekigon-gonnoc
     - name: caksoylar  # <-- RGB LED
       url-base: https://github.com/caksoylar
-    - name: zettaface  # <-- Input Processor Keybind
-      url-base: https://github.com/zettaface
-    - name: kot149       # <-- Mouse Gesture (upstream)
-      url-base: https://github.com/kot149
     - name: shakushakupanda  # <-- mouse gesture RPC module
       url-base: https://github.com/shakushakupanda
     - name: prospector  # <-- Prospector module
@@ -94,18 +84,6 @@ manifest:
       remote: cormoran
       revision: main
 
-    # ── OS ごとのデフォルトレイヤー ─────────────────────────────
-    # NOTE: main ブランチには custom Studio RPC が入っておらず
-    #       DYA Studio のパネルから操作できないため、
-    #       cormoran/zmk-keyboard-dya2 v2.0 と同じ codex/custom-rpc-rewrite を使う。
-    - name: zmk-feature-default-layer
-      remote: cormoran
-      revision: codex/custom-rpc-rewrite
-    # デフォルトレイヤーを OS 判定で切り替えるために必要
-    - name: zmk-feature-os-detection
-      remote: cormoran
-      revision: main
-
     # ── 既存モジュール ──────────────────────────────────────────
     # トラックボール (PMW3610)
     # DYA Studio の「トラックボールセンサー」診断タブを使うため、
@@ -122,9 +100,6 @@ manifest:
     # v0.3 ブランチは Zephyr 3.5 向けなので main (最新 ZMK 向け) へ切替
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: main
-    - name: zmk-input-processor-keybind
-      remote: zettaface
       revision: main
 
     # ── Mouse Gesture (kot149 + custom RPC) ─────────────────────

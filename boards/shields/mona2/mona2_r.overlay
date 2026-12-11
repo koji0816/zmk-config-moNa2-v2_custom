@@ -137,6 +137,12 @@
             8   // MB5 (O)
             17  // MB1 (J)
             19  // MB2 (L)
+            33  // LCTRL/ESC
+            34  // LEFT_WIN
+            35  // LEFT_ALT
+            36  // LSHIFT/LANG2
+            38  // Layer 3 (FN_BT / Scroll)
+            41  // LEFT_SHIFT (right)
         >;
     };
 };

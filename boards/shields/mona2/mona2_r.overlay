@@ -49,13 +49,6 @@
 
     trackball_central: trackball_central@0 {
         status = "okay";
-#ifdef CONFIG_TRACKBALL_PAW3222
-        compatible = "pixart,paw3222";
-        reg = <0>;
-        spi-max-frequency = <1000000>;
-        irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        force-awake;
-#else /* default: PMW3610 */
         /* cormoran さんの custom Studio RPC 対応 PMW3610 ドライバ。
            DYA Studio の「トラックボールセンサー」診断タブがこれを要求する。
            (Zephyr 4.1 が純正 "pixart,pmw3610" ドライバを取り込んだため、
@@ -63,7 +56,8 @@
 
            軸の反転は devicetree ではなく
            CONFIG_PMW3610_SWAP_XY / _INVERT_X / _INVERT_Y で指定する。
-           DYA Studio から実行時にも変更できる (mona2_r.conf 参照)。 */
+           DYA Studio から実行時にも変更できる (mona2_r.conf 参照)。
+           PAW3222 ビルドでは config/paw3222.overlay がこのノードを上書きする。 */
         compatible = "cormoran,pmw3610";
         reg = <0>;
         spi-max-frequency = <2000000>;
@@ -74,7 +68,6 @@
         y-input-code = <INPUT_REL_Y>;
         /* DYA Studio 上でこのセンサーを識別するための短い ID */
         settings-id = "tball";
-#endif
     };
 };
 
@@ -86,7 +79,7 @@
     y-codes = <INPUT_REL_Y>;
     xy-to-scroll-enabled;
     y-invert;
-    active-layers = <0x00000008>; /* layer3 (bit 3) */
+    active-layers = <0x00000010>; /* layer4 (bit 4) */
     scale-multiplier = <1>;
     scale-divisor = <1>;   /* Studio UI の倍率がそのまま実効値 (1.0x基準)。固定減速は listener 側 zip_scroll_scaler */
 };
@@ -141,17 +134,17 @@
             34  // LEFT_WIN
             35  // LEFT_ALT
             36  // LSHIFT/LANG2
-            38  // Layer 3 (FN_BT / Scroll)
+            38  // Layer 4 (FN_BT / Scroll)
             41  // LEFT_SHIFT (right)
         >;
     };
 };
 
-/* トラックボール操作時にレイヤー4 (MOUSE) を100秒間有効化 (クリックするまで維持) */
+/* トラックボール操作時にレイヤー3 (MOUSE) を3秒間有効化 */
 &trackball_central_listener {
     status = "okay";
     device = <&trackball_central>;
-    input-processors = <&zip_temp_layer 4 100000 &mg &mouse_runtime_input_processor &scroll_runtime_input_processor &zip_scroll_scaler 1 100 &inertial_scroll>;
+    input-processors = <&zip_temp_layer 3 3000 &mg &mouse_runtime_input_processor &scroll_runtime_input_processor &zip_scroll_scaler 1 16 &inertial_scroll>;
 };
 
 

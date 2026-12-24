@@ -82,6 +82,9 @@
     active-layers = <0x00000010>; /* layer4 (bit 4) */
     scale-multiplier = <1>;
     scale-divisor = <1>;   /* Studio UI の倍率がそのまま実効値 (1.0x基準)。固定減速は listener 側 zip_scroll_scaler */
+    axis-snap-mode = <2>;
+    axis-snap-threshold = <100>;
+    axis-snap-timeout-ms = <1000>;
 };
 
 &mouse_runtime_input_processor {
@@ -129,6 +132,7 @@
             7   // MB3 (I)
             8   // MB5 (O)
             17  // MB1 (J)
+            18  // MG_SET_0 (K)
             19  // MB2 (L)
             33  // LCTRL/ESC
             34  // LEFT_WIN

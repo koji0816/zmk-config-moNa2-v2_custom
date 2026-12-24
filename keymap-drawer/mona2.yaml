@@ -148,7 +148,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '&mkp MB1'
-  - {t: ▽, type: trans}
+  - '&mg_set_0'
   - '&mkp MB2'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -189,10 +189,10 @@ layers:
   - F6
   - F11
   - '&win_E'
-  - ''
+  - '&rmacro'
   - '&studio_unlock'
-  - ''
-  - ''
+  - '&rmacro 1'
+  - '&rmacro 2'
   - OUT TOG
   - {t: ▽, type: trans}
   - F1
@@ -201,7 +201,7 @@ layers:
   - F12
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - ''
+  - '&rmacro 3'
   - ''
   - ''
   - {h: '&bootloader'}

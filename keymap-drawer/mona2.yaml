@@ -16,7 +16,7 @@ layers:
   - D
   - F
   - G
-  - '&macro_ctrl_c'
+  - Ctl+C
   - H
   - J
   - K
@@ -28,7 +28,7 @@ layers:
   - V
   - B
   - TAB
-  - '&macro_ctrl_v'
+  - Ctl+V
   - N
   - M
   - ','
@@ -44,42 +44,42 @@ layers:
   - {t: ENTER, h: NUM_NAV}
   - LEFT SHIFT
   NUM_NAV:
-  - ''
+  - +
   - '7'
   - '8'
   - '9'
-  - ''
-  - ''
-  - ''
-  - ''
-  - ''
+  - BACKSPACE
+  - '='
+  - Ctl+LEFT
+  - Ctl+BACKSPACE
+  - Ctl+RIGHT
   - HOME
-  - ''
+  - '-'
   - '4'
   - '5'
   - '6'
-  - ''
+  - .
   - {t: ▽, type: trans}
-  - ''
-  - ''
+  - /
+  - BACKSPACE
   - UP
-  - ''
+  - DEL
   - END
-  - ''
+  - '*'
   - '1'
   - '2'
   - '3'
-  - ''
+  - ','
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - ''
+  - TAB
   - LEFT ARROW
   - DOWN
   - RIGHT ARROW
   - PAGE UP
-  - ''
+  - {t: ▽, type: trans}
   - '0'
-  - ''
+  - DEL
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -102,7 +102,7 @@ layers:
   - '&'
   - '*'
   - '='
-  - ''
+  - '='
   - ;
   - '&macro2'
   - '['
@@ -113,14 +113,14 @@ layers:
   - '"'
   - _
   - +
-  - ''
-  - ''
+  - {t: ▽, type: trans}
+  - _
   - '|'
   - '&macro3'
   - '{'
   - '}'
-  - ''
-  - ''
+  - '-'
+  - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -128,7 +128,7 @@ layers:
   - {t: ▽, type: trans}
   - DEL
   - {t: ▽, type: trans}
-  - '&macro_screenshot'
+  - Sft+Gui+S
   MOUSE:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -173,7 +173,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   FN_BT:
-  - {t: ▽, type: trans}
+  - BRI UP
   - F7
   - F8
   - F9
@@ -183,27 +183,27 @@ layers:
   - {t: BT, h: '2'}
   - {t: BT, h: '3'}
   - {t: BT, h: '4'}
-  - {t: ▽, type: trans}
+  - BRI DN
   - F4
   - F5
   - F6
   - F11
-  - '&win_E'
+  - Gui+E
   - '&rmacro'
   - '&studio_unlock'
   - '&rmacro 1'
   - '&rmacro 2'
   - OUT TOG
-  - {t: ▽, type: trans}
+  - '&caps_word'
   - F1
   - F2
   - F3
   - F12
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - PP
   - '&rmacro 3'
-  - ''
-  - ''
+  - PREV
+  - NEXT
   - {h: '&bootloader'}
   - {h: '&macro_bt_clr'}
   - {t: ▽, type: trans}
@@ -212,6 +212,6 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
-  - {t: ▽, type: trans}
+  - MUTE
   - {t: ▽, type: trans}
   - {h: '&macro_bt_clr_all'}
